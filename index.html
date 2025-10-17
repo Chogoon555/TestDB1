@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฟอร์มขออนุญาตใช้งานรถของบริษัทฯ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Styles from your original code (omitted for brevity) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float 20s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(30px, -30px) rotate(120deg);
+            }
+            66% {
+                transform: translate(-20px, 20px) rotate(240deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            width: 900px;
+            min-height: 600px;
+            background: #fff;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            z-index: 1;
+            animation: containerAppear 0.8s ease-out;
+        }
+
+        @keyframes containerAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .form-box {
+            position: absolute;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            padding: 40px;
+            z-index: 1;
+            transition: 0.6s ease-in-out 1.2s;
+        }
+
+        .container.active .form-box {
+            right: 50%;
+        }
+
+        .form-box.form-page {
+            visibility: visible;
+        }
+
+        .form-box.success-page {
+            visibility: hidden;
+            transition: 0.6s ease-in-out 1.2s, visibility 0s 1s;
+        }
+
+        .container.active .form-box.success-page {
+            visibility: visible;
+        }
+
+        .form-content {
+            width: 100%;
+            max-height: 100%;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .form-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .form-content::-webkit-scrollbar-thumb {
+            background: #7494ec;
+            border-radius: 10px;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            animation: slideInUp 0.5s ease-out backwards;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.15s; }
+        .form-group:nth-child(3) { animation-delay: 0.2s; }
+        .form-group:nth-child(4) { animation-delay: 0.25s; }
+        .form-group:nth-child(5) { animation-delay: 0.3s; }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+            letter-spacing: -0.2px;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="time"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            background: #fff;
+            border-color: #7494ec;
+            box-shadow: 0 0 0 4px rgba(116, 148, 236, 0.1);
+            transform: translateY(-1px);
+        }
+
+        input:hover:not(:focus),
+        select:hover:not(:focus),
+        textarea:hover:not(:focus) {
+            border-color: #cbd5e0;
+            background: #fff;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(116, 148, 236, 0.4);
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #fff;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(116, 148, 236, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(116, 148, 236, 0.4);
+        }
+
+        /* Success Page Styles */
+        .success-content {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            animation: successIconAppear 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 40px rgba(116, 148, 236, 0.4);
+            position: relative;
+        }
+
+        .success-icon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: inherit;
+            animation: pulse 2s ease-in-out infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes successIconAppear {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.3;
+            }
+        }
+
+        .success-icon svg {
+            width: 60px;
+            height: 60px;
+            stroke: white;
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            animation: checkmark 0.8s ease-out 0.3s forwards;
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+        }
+
+        @keyframes checkmark {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .success-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+            animation: titleAppear 0.6s ease-out 0.3s backwards;
+        }
+
+        @keyframes titleAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-text {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            animation: textAppear 0.6s ease-out 0.5s backwards;
+        }
+
+        @keyframes textAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-btn {
+            width: 200px;
+            height: 50px;
+            background: transparent;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            color: #667eea;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: buttonAppear 0.6s ease-out 0.7s backwards;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes buttonAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .back-btn:hover::before {
+            left: 0;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(116, 148, 236, 0.4);
+        }
+
+        /* Toggle Panel */
+        .toggle-box {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .toggle-box::before {
+            content: '';
+            position: absolute;
+            left: -250%;
+            width: 300%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 150px;
+            z-index: 2;
+            transition: 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 60px rgba(102, 126, 234, 0.5);
+        }
+
+        .container.active .toggle-box::before {
+            left: 50%;
+        }
+
+        .toggle-panel {
+            position: absolute;
+            width: 50%;
+            height: 100%;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            z-index: 2;
+            text-align: center;
+            transition: 0.6s ease-in-out;
+        }
+
+        .toggle-panel.toggle-left {
+            left: 0;
+            transition-delay: 1.2s;
+        }
+
+        .container.active .toggle-panel.toggle-left {
+            left: -50%;
+            transition-delay: 0.6s;
+        }
+
+        .toggle-panel.toggle-right {
+            right: -50%;
+            transition-delay: 0.6s;
+        }
+
+        .container.active .toggle-panel.toggle-right {
+            right: 0;
+            transition-delay: 1.2s;
+        }
+
+        .toggle-panel h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .toggle-panel p {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 900px) {
+            .container {
+                width: 100%;
+                min-height: calc(100vh - 40px);
+            }
+
+            .form-box {
+                bottom: 0;
+                width: 100%;
+                height: 70%;
+                right: 0;
+            }
+
+            .container.active .form-box {
+                right: 0;
+                bottom: 30%;
+            }
+
+            .toggle-box::before {
+                left: 0;
+                top: -270%;
+                width: 100%;
+                height: 300%;
+                border-radius: 20vw;
+            }
+
+            .container.active .toggle-box::before {
+                left: 0;
+                top: 70%;
+            }
+
+            .toggle-panel {
+                width: 100%;
+                height: 30%;
+            }
+
+            .toggle-panel.toggle-left {
+                top: 0;
+                left: 0;
+            }
+
+            .container.active .toggle-panel.toggle-left {
+                top: -30%;
+                left: 0;
+            }
+
+            .toggle-panel.toggle-right {
+                right: 0;
+                bottom: -30%;
+            }
+
+            .container.active .toggle-panel.toggle-right {
+                bottom: 0;
+            }
+
+            .toggle-panel h1 {
+                font-size: 28px;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media screen and (max-width: 500px) {
+            .form-box {
+                padding: 30px 20px;
+            }
+
+            .toggle-panel h1 {
+                font-size: 24px;
+            }
+
+            .success-title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-box form-page">
+            <div class="form-content">
+                <h2>📋 กรอกข้อมูล</h2>
+                <p class="description">กรุณากรอกข้อมูลเพื่อขออนุญาตใช้งานรถของบริษัท</p>
+
+                <form id="carRequestForm">
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="firstName">ชื่อ <span class="required">*</span></label>
+                            <input type="text" id="firstName" required placeholder="กรอกชื่อ">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">นามสกุล <span class="required">*</span></label>
+                            <input type="text" id="lastName" required placeholder="กรอกนามสกุล">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="department">แผนก <span class="required">*</span></label>
+                            <select id="department" required>
+                                <option value="">-- เลือกแผนก --</option>
+                                <option value="ออฟฟิศ">ออฟฟิศ</option>
+                                <option value="ห้องอาหาร&เครื่องดื่ม">ห้องอาหาร&เครื่องดื่ม</option>
+                                <option value="ช่าง">ช่าง</option>
+                                <option value="ห้องครัว">ห้องครัว</option>
+                                <option value="ต้อนรับ">ต้อนรับ</option>
+                                <option value="แม่บ้าน">แม่บ้าน</option>
+                                <option value="แม่บ้าน(พม่า)">แม่บ้าน(พม่า)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="position">ตำแหน่ง <span class="required">*</span></label>
+                            <input type="text" id="position" required placeholder="กรอกตำแหน่ง">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">วันที่ <span class="required">*</span></label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carType">ระบุชนิดรถที่ต้องการขออนุญาตใช้งาน <span class="required">*</span></label>
+                        <input type="text" id="carType" required placeholder="เช่น รถตู้, รถกระบะ, รถเก๋ง">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carPlate">หมายเลขทะเบียนรถ <span class="required">*</span></label>
+                        <input type="text" id="carPlate" required placeholder="เช่น กก-1234 กรุงเทพมหานคร">
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="milesBefore">เลขไมล์ก่อนออกจากบริษัท <span class="required">*</span></label>
+                            <input type="number" id="milesBefore" required placeholder="0" min="0">
+                            <div class="hint">ระบุเป็นตัวเลขเท่านั้น</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="milesAfter">เลขไมล์หลังกลับเข้ามา <span class="required">*</span></label>
+                            <input type="number" id="milesAfter" required placeholder="0" min="0">
+                            <div class="hint">ระบุเป็นตัวเลขเท่านั้น (ไม่ต้องกรอกหากยังไม่กลับ)</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="timeFrom">ตั้งแต่เวลา <span class="required">*</span></label>
+                            <input type="time" id="timeFrom" required>
+                            <div class="hint">เช่น 08:30</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="timeTo">ถึงเวลา <span class="required">*</span></label>
+                            <input type="time" id="timeTo" required>
+                            <div class="hint">เช่น 15:30</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="purpose">วัตถุประสงค์ <span class="required">*</span></label>
+                        <textarea id="purpose" required placeholder="กรอกวัตถุประสงค์ในการใช้รถ"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">ส่งแบบฟอร์ม</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="form-box success-page">
+            <div class="success-content">
+                <div class="success-icon">
+                    <svg viewBox="0 0 52 52">
+                        <polyline points="14 27 22 35 38 19"/>
+                    </svg>
+                </div>
+                <h2 class="success-title">ส่งแบบฟอร์มสำเร็จ!</h2>
+                <p class="success-text">แบบฟอร์มขออนุญาตใช้งานเรียบร้อย<br>ระบบได้รับข้อมูลของคุณแล้ว</p>
+                <button class="back-btn" onclick="resetForm()">กลับไปหน้าแรก</button>
+            </div>
+        </div>
+
+        <div class="toggle-box">
+            <div class="toggle-panel toggle-left">
+                <h1>🚗 แบบฟอร์มขออนุญาต<br>ใช้งานรถของบริษัทฯ</h1>
+                <p>แบบฟอร์มนี้ช่วยให้บริษัทควบคุมการใช้รถ<br>ตรวจสอบความรับผิดชอบ<br>และจัดการตารางการใช้รถได้อย่างเป็นระเบียบ</p>
+            </div>
+
+            <div class="toggle-panel toggle-right">
+                <h1>🎉 ส่งข้อมูลเรียบร้อย</h1>
+                <p>แบบฟอร์มของคุณได้รับการบันทึกเรียบร้อยแล้ว</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+    <script>
+        // 1. Firebase Configuration
+        // **********************************
+        const firebaseConfig = {
+            apiKey: "AIzaSyCS_JaO1JNmc5aNjd_j4h-O4aWY_AMSXko",
+            authDomain: "test1-4cf90.firebaseapp.com",
+            projectId: "test1-4cf90",
+            storageBucket: "test1-4cf90.firebasestorage.app",
+            messagingSenderId: "368626078801",
+            appId: "1:368626078801:web:a1e0a36a20c1f91d50d470",
+            measurementId: "G-SNVWK77KKG"
+        };
+
+        // Initialize Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        const db = app.firestore(); // Get a reference to the Firestore service
+        // **********************************
+
+        const container = document.querySelector('.container');
+        const form = document.getElementById('carRequestForm');
+        const today = new Date().toISOString().split('T')[0];
+
+        // Set today's date on form load
+        document.getElementById('date').setAttribute('value', today);
+
+        // Function to reset form and animation
+        function resetForm() {
+            form.reset();
+            container.classList.remove('active');
+            document.getElementById('date').setAttribute('value', today);
+        }
+
+        // Function to save data to Firestore
+        async function saveDataToFirestore(data) {
+            try {
+                // Add a new document with a generated ID to the 'carRequests' collection
+                const docRef = await db.collection("carRequests").add({
+                    ...data,
+                    submissionTime: firebase.firestore.FieldValue.serverTimestamp() // Timestamp for submission
+                });
+                console.log("Document successfully written with ID: ", docRef.id);
+                return true;
+            } catch (error) {
+                console.error("Error writing document: ", error);
+                alert("เกิดข้อผิดพลาดในการบันทึกข้อมูล: " + error.message);
+                return false;
+            }
+        }
+
+        // Form submission handler
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                department: document.getElementById('department').value,
+                position: document.getElementById('position').value,
+                date: document.getElementById('date').value,
+                carType: document.getElementById('carType').value,
+                carPlate: document.getElementById('carPlate').value,
+                // Convert miles to number, default to 0 if empty
+                milesBefore: parseInt(document.getElementById('milesBefore').value) || 0,
+                milesAfter: parseInt(document.getElementById('milesAfter').value) || 0, 
+                timeFrom: document.getElementById('timeFrom').value,
+                timeTo: document.getElementById('timeTo').value,
+                purpose: document.getElementById('purpose').value,
+                status: "Pending" // Initial status for tracking
+            };
+
+            console.log('ข้อมูลแบบฟอร์ม:', formData);
+            
+            // Save data and check if successful
+            const isSuccess = await saveDataToFirestore(formData);
+
+            if (isSuccess) {
+                // Slide to success page
+                container.classList.add('active');
+            } else {
+                // Handle failure (already handled in catch block with alert)
+            }
+        });
+    </script>
+</body>
+</html>
